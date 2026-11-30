@@ -11,6 +11,16 @@ game are named `oth-*`, carry the topic `over-the-hill`, and are tracked on the
 - Steam app id **2929250**. Developed on Linux under **Proton**, Flatpak Steam.
 - MelonLoader **v0.7.3**. Mods target `net6.0` + Harmony + Il2CppInterop.
 - `[assembly: MelonGame(null, "over the hill")]`.
+- Two builds on Steam: **Windows** (`GameAssembly.dll`; also what Proton runs) and **native
+  Linux** (`GameAssembly.so`, `over the hill.x86_64`; Steam's default on Linux/Steam Deck unless
+  Proton is forced). A mod DLL is the same file for both. Only MelonLoader differs:
+  - Windows / Proton: `MelonLoader.x64.zip`; under Proton the launch option
+    `WINEDLLOVERRIDES="version=n,b" %command%`.
+  - Native Linux: `MelonLoader.Linux.x64.zip` (`MelonLoader.Bootstrap.so`) plus a .NET 6 runtime.
+    Launch option `LD_LIBRARY_PATH="<game>:$LD_LIBRARY_PATH" LD_PRELOAD="MelonLoader.Bootstrap.so:$LD_PRELOAD" DOTNET_ROOT="<runtime>" %command%`
+    (MelonLoader wiki). The [installer](https://github.com/WWTHP/oth-installer) puts the runtime in
+    `<game>/dotnet6` and shows this line.
+  - Mods on the native build: **not yet tested in game** (2026-11-29). Record results here.
 
 ## Environment
 

@@ -248,7 +248,15 @@ def test_build_notes_without_melonloader_omits_version():
     notes = release.build_notes("M", "1.0.0", None, "00")
 
     assert "into the game." in notes
-    assert "version" not in notes.split("\n")[1]
+    step1 = next(line for line in notes.split("\n") if line.startswith("1. "))
+    assert "version" not in step1
+
+
+def test_build_notes_point_to_installer_and_platforms():
+    notes = release.build_notes("M", "1.0.0", None, "00")
+
+    assert "https://github.com/WWTHP/oth-installer#download" in notes
+    assert "native Linux build" in notes
 
 
 def test_build_notes_package_says_unzip_and_hashes_zip():

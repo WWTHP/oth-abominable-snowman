@@ -34,6 +34,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
+INSTALLER_URL = "https://github.com/WWTHP/oth-installer"
 ML_RE = re.compile(r"MelonLoader\s+\**v?(\d+\.\d+\.\d+)\**")
 VERSION_RE = re.compile(r'const\s+string\s+Version\s*=\s*"(\d+\.\d+\.\d+)"')
 MELONINFO_RE = re.compile(r'MelonInfo\(\s*typeof\([^)]*\)\s*,\s*"[^"]*"\s*,\s*"(\d+\.\d+\.\d+)"')
@@ -161,9 +162,18 @@ def build_notes(
         asset = f"{mod}.dll"
     lines = [
         f"## Install {mod} {version}",
+        f"Easiest: the [WWTHP Mod Installer]({INSTALLER_URL}#download) sets up MelonLoader and "
+        "installs, updates and removes this mod.",
+        "",
+        "By hand:",
         f"1. Install [MelonLoader](https://github.com/LavaGang/MelonLoader) into the game{ml}.",
         step,
         "3. Start the game. Settings are in `UserData/MelonPreferences.cfg`.",
+        "",
+        "**Platforms:** the same file runs on Windows, on Linux and Steam Deck (the native Linux build "
+        "or the Windows build under Proton) and on macOS through CrossOver or Whisky. Only the "
+        f"MelonLoader setup differs per build: see [Linux and Steam Deck]({INSTALLER_URL}"
+        "#linux-and-steam-deck-two-builds).",
         "",
         "## Changes",
         change or "See the changelog in `docs/project/README.md`.",
