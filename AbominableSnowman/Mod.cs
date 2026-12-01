@@ -13,7 +13,7 @@ namespace AbominableSnowman
     /// </summary>
     public class Mod : MelonMod
     {
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
         private static readonly string[] Categories = { "AbominableSnowman" };
         internal static MelonLogger.Instance Log;
 

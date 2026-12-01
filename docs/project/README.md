@@ -43,6 +43,7 @@ Stored in `MelonPreferences.cfg [AbominableSnowman]`.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.2.1 | 2026-11-30 | Multiplayer: joining players were kicked ~10 s after spawning since the 2026-11-30 game update. The network hook passed only the game's message types 1 and 2 to the game and dropped the new room-code message (3); it now passes everything except other mods' tags. |
 | 0.2.0 | 2026-11-17 | Menu is a tab in the settings hub (F5); F6 only opens it when the hub isn't installed. Save happens when leaving the tab. |
 | 0.1.5 | 2026-11-17 | Analyzer/format cleanups (sealed classes, `Split(',')`, format pragmas). No behaviour change intended. Released without an in-game run (user decision); **needs an in-game smoke test**. |
 | 0.1.4 | 2026-11-11 | Fur density/movement settings and menu work (see git history of the overthehill workspace; not preserved). |
